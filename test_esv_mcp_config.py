@@ -5,7 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-REPO_DIR = Path("/tmp/esv-rag-sha256")
+import os
+REPO_DIR = Path(os.environ.get("ESV_REPO_DIR") or Path(__file__).resolve().parent)
 if str(REPO_DIR) not in sys.path:
     sys.path.insert(0, str(REPO_DIR))
 
