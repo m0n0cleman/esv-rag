@@ -73,7 +73,7 @@ def parse_allowlist(raw_items: list[str] | None) -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Sweep all 66 ESV books via query-esv for near_dup_15.")
     ap.add_argument("--cli", default="query-esv", help="Path or name of query-esv executable")
-    ap.add_argument("--db", default="/home/tim/ESV/esv_rag.sqlite", help="SQLite DB path if supported")
+    ap.add_argument("--db", default=str(Path(__file__).resolve().parents[1] / "esv_rag.sqlite"), help="SQLite DB path if supported")
     ap.add_argument("--threshold", type=int, default=5, help="Flag chapters with near_dup_15 > THRESHOLD")
     ap.add_argument("--max-gap", type=int, default=250, help="Token distance window for near-duplicate check")
     ap.add_argument("--timeout", type=float, default=15.0, help="Per-chapter subprocess timeout in seconds")

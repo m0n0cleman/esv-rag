@@ -244,7 +244,7 @@ def main() -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sp = sub.add_parser("patch", help="Patch VERSE_MARKER_RE and header exclusion in query_esv.py")
-    sp.add_argument("--script", default="/home/tim/ESV/query_esv.py")
+    sp.add_argument("--script", default=str(Path(__file__).resolve().parent / "query_esv.py"))
     sp.add_argument("--dry-run", action="store_true")
 
     sc = sub.add_parser("capture", help="Capture fresh JSON dump via query-esv")

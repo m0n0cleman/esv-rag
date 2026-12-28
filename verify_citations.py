@@ -261,7 +261,7 @@ def verify_v2_response(db_path: Path, text: str, strict_quotes: bool = False, mi
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("response_file", type=Path)
-    parser.add_argument("-d", "--db", type=Path, default=Path("/home/tim/ESV/esv_rag.sqlite"))
+    parser.add_argument("-d", "--db", type=Path, default=Path(__file__).resolve().parent / "esv_rag.sqlite")
     parser.add_argument("--allow-footnotes", action="store_true")
     parser.add_argument("--strict-book", action="store_true")
     parser.add_argument("--strict-quotes", action="store_true")

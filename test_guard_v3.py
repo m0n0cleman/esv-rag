@@ -9,7 +9,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-REPO_DIR = Path("/home/tim/ESV")
+import os
+REPO_DIR = Path(
+    os.environ.get("ESV_REPO_DIR")
+    or (
+        Path(__file__).resolve().parent
+        if (Path(__file__).resolve().parent / "outlines_v3.json").exists()
+        else Path("/home/tim/ESV")
+    )
+)
 RENDERER = REPO_DIR / "render_esv_v3_view.py"
 GUARD = REPO_DIR / "guard_esv_response.py"
 OUTLINE = REPO_DIR / "outlines_v3.json"

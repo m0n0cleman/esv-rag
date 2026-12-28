@@ -93,7 +93,7 @@ def main() -> int:
     parser.add_argument(
         "--verify-script",
         type=Path,
-        default=Path("/home/tim/ESV/verify_citations.py"),
+        default=Path(__file__).resolve().parent / "verify_citations.py",
         help="Path to verify_citations.py",
     )
     parser.add_argument("-d", "--db", type=Path, default=None, help="Optional SQLite DB path for verify_citations.py")
