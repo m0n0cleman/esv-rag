@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -u
 
-ESV_DIR="/home/tim/ESV"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ESV_DIR="${ESV_REPO_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 ART_DIR="$ESV_DIR/artifacts"
 LOG_DIR="$ART_DIR/logs"
 mkdir -p "$LOG_DIR"

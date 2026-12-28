@@ -420,7 +420,7 @@ def fuse_rrf(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", help="Natural-language prompt or FTS5 MATCH expression")
-    parser.add_argument("-d", "--db", type=Path, default=Path("/home/tim/ESV/esv_rag.sqlite"))
+    parser.add_argument("-d", "--db", type=Path, default=Path(__file__).resolve().parent / "esv_rag.sqlite")
     parser.add_argument("-n", "--limit", type=int, default=5)
     parser.add_argument("--candidates", type=int, default=50)
     parser.add_argument("--rrf-k", type=int, default=60)
@@ -438,7 +438,7 @@ def main() -> int:
 
     if getattr(args, "chapter", None) is not None:
         book_arg = args.book or args.passage or args.query
-        db_path = Path(getattr(args, "d", None) or "/home/tim/ESV/esv_rag.sqlite")
+        db_path = Path(getattr(args, "d", None) or str(Path(__file__).resolve().parent / "esv_rag.sqlite"))
         hit = lookup_chapter_sections(db_path, book_arg, args.chapter)
         if not hit:
             print(f"Not found: {book_arg} {args.chapter}", file=sys.stderr)
