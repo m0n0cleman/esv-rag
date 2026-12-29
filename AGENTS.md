@@ -1,6 +1,6 @@
 
 ## Scripture Grounding
-- Before quoting, paraphrasing, or citing ESV passages, run `query-esv "<query>" -n 5 --exclude-footnotes --json`.
+- Before quoting, paraphrasing, or citing ESV passages, run `query-esv "<query>" -n 5 --json`.
 - Prefer `citation_span` when non-null and always include `id`; never guess verse numbers from memory.
 
 ## Scripture Source & Attribution

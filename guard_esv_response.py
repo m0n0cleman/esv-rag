@@ -104,7 +104,7 @@ def _check_v3_receipt(
     if isinstance(counts.get("view_headers"), int) and counts["view_headers"] != headers_in_view:
         errors.append(f"receipt view_headers ({counts['view_headers']}) != rendered headers ({headers_in_view})")
 
-    footnote_markers = len(re.findall(r"(?<=[A-Za-z0-9'’”.!?)\]])<sup>\d+</sup>", view_text))
+    footnote_markers = len(re.findall(r"(?<=[A-Za-z0-9'’”\".!?,;:\)\]—–>])<sup>\d+</sup>", view_text))
     footnote_block_items = len(re.findall(r"^\d+\.\s+\(", view_text, re.MULTILINE))
     if isinstance(counts.get("footnotes"), int):
         expected_fn = counts["footnotes"]
