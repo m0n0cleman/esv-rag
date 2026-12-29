@@ -46,6 +46,9 @@ def format_verses_with_footnotes(
 
     rendered: list[str] = []
     consumed_verses: set[int] = set()
+    present_verses: set[int] = set()
+    for _line in normalized_lines:
+        present_verses.update(int(v) for v in re.findall(r"\[(\d{1,3})\]", _line))
 
     for line in normalized_lines:
         match = _CITATION_RE.search(line)
@@ -66,18 +69,19 @@ def format_verses_with_footnotes(
                     consumed_verses.add(cv)
 
         if line_notes:
-            notes_str = "; ".join(f"{n.marker}: {n.text}" for n in line_notes)
-            if match:
-                prefix = line[: match.start()].rstrip()
-                citation = f"({match.group(1)})"
-                line = f"{prefix} [Footnotes: {notes_str}] {citation}"
-            else:
-                line = f"{line} [Footnotes: {notes_str}]"
+            seen = set()
+            deduped = []
+            for n in line_notes:
+                k = (n.order, str(n.marker), n.text)
+                if k not in seen:
+                    seen.add(k)
+                    deduped.append(n)
+            line_notes = deduped
 
         rendered.append(line)
 
     for v, notes in sorted(by_verse.items()):
-        if v not in consumed_verses:
+        if v not in consumed_verses and v not in present_verses:
             unmapped.extend(notes)
 
     if unmapped:
@@ -90,5 +94,11 @@ def format_verses_with_footnotes(
 
     output = "\n".join(rendered)
     if footer:
-        output = f"{output}\n\n{footer}"
+        _crossway_re = re.compile(
+            r"(?im)^\*?Scripture quotations are from the ESV® Bible.*?Crossway\.\*?\s*$"
+        )
+        lines_out = output.splitlines()
+        kept = [ln for ln in lines_out if not _crossway_re.match(ln.strip())]
+        output = "\n".join(kept).rstrip()
+        output = f"{output}\n\n{footer}" if output else footer
     return output
